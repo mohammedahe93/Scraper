@@ -17,7 +17,7 @@ def search_products(product_name: str, page_number: int = 1,location: str = "SA"
     while attempts < retries and not success:
         try:
             search_url = get_scrapeops_url(f"https://www.amazon.sa/s?k={product_name}&page={page_number}",location)
-            print(search_url)
+            # print(search_url)
             logging.info(f"Searching for products on Amazon: {search_url}")
             response = requests.get(search_url)
             if response.status_code != 200:
